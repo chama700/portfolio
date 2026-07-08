@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Redirecting…</title>
+    <!--
+      SPA fallback for static hosts (GitHub Pages / Netlify / Vercel).
+      Any unknown path is redirected to the app root, where React Router
+      then renders the correct route (including the styled 404 page).
+    -->
+    <script>
+      (function () {
+        var base = "/";
+        sessionStorage.setItem("spa-redirect", location.pathname + location.search + location.hash);
+        location.replace(base);
+      })();
+    </script>
+  </head>
+  <body>
+    <p>Redirecting to <a href="/">the homepage</a>…</p>
+  </body>
+</html>
