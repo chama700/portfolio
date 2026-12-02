@@ -229,6 +229,8 @@ export interface StudioProject {
   features: string[];
   stack: string[];
   url: string;
+  /** Public, all-rights-reserved repo (view only). */
+  repo?: string;
   image: string;
 }
 
@@ -240,6 +242,7 @@ export const STUDIO_PROJECTS: StudioProject[] = [
     features: ["Product catalogue", "Routine finder", "Theme switcher"],
     stack: ["Next.js", "React", "Tailwind CSS", "Framer Motion", "Lenis"],
     url: "https://aurelle-skincare-craftcode.netlify.app",
+    repo: "https://github.com/chama700/aurelle-skincare",
     image: asset("images/projects/aurelle.webp"),
   },
   {
@@ -249,6 +252,7 @@ export const STUDIO_PROJECTS: StudioProject[] = [
     features: ["Collections", "Wishlist & cart", "Editorial layout"],
     stack: ["Next.js", "React", "Tailwind CSS", "Lucide"],
     url: "https://maison-valere.netlify.app",
+    repo: "https://github.com/chama700/maison-valere",
     image: asset("images/projects/maison-valere.webp"),
   },
   {
@@ -258,6 +262,7 @@ export const STUDIO_PROJECTS: StudioProject[] = [
     features: ["Booking search", "Fleet showcase", "Multi-page routing"],
     stack: ["React", "Vite", "React Router", "Framer Motion", "Lenis"],
     url: "https://safar-car-rental.netlify.app",
+    repo: "https://github.com/chama700/safar-car-rental",
     image: asset("images/projects/safar.webp"),
   },
   {
@@ -267,6 +272,7 @@ export const STUDIO_PROJECTS: StudioProject[] = [
     features: ["Room collections", "Promo banner", "Responsive grid"],
     stack: ["React", "Vite", "Tailwind CSS v4", "Lucide"],
     url: "https://maison-oak-craftcode.netlify.app",
+    repo: "https://github.com/chama700/maison-oak",
     image: asset("images/projects/maison-oak.webp"),
   },
   {

@@ -116,7 +116,7 @@ export function Work() {
         <SubHeading
           icon={<Palette size={22} />}
           title="CraftCode studio — live websites"
-          text="Brand sites and storefronts I designed and built myself, published under my studio name CraftCode. Click any project to open it live."
+          text="Brand sites and storefronts I designed and built myself, published under my studio name CraftCode. Open them live, or read the code on GitHub (view only, all rights reserved)."
           count={STUDIO_PROJECTS.length}
         />
         <div className="mt-8 grid gap-8 md:grid-cols-2">
@@ -165,22 +165,33 @@ export function Work() {
                       </li>
                     ))}
                   </ul>
-                  <div className="mt-5 flex flex-1 items-end justify-between gap-4 border-t border-line pt-4">
-                    <div>
-                      <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
-                        Built with
-                      </p>
-                      <Tags items={p.stack} />
+                  <div className="min-h-5 flex-1" aria-hidden="true" />
+                  <div className="border-t border-line pt-4">
+                    <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
+                      Built with
+                    </p>
+                    <Tags items={p.stack} />
+                    <div className="mt-5 flex flex-wrap items-center gap-2">
+                      <a
+                        href={p.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="btn-primary px-4 py-2"
+                      >
+                        Live site <ArrowUpRight size={15} />
+                      </a>
+                      {p.repo && (
+                        <a
+                          href={p.repo}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="btn-ghost px-4 py-2"
+                          title="Source code — view only, all rights reserved"
+                        >
+                          <GithubIcon className="h-4 w-4" /> View code
+                        </a>
+                      )}
                     </div>
-                    <a
-                      href={p.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={`Visit ${p.name}`}
-                      className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-ink text-bg transition group-hover:bg-accent group-hover:text-accent-ink"
-                    >
-                      <ArrowUpRight size={18} />
-                    </a>
                   </div>
                 </div>
               </article>
