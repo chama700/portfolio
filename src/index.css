@@ -3,89 +3,97 @@
 @tailwind utilities;
 
 @layer base {
+  /* Colour tokens as RGB channels so Tailwind opacity modifiers work. */
   :root {
-    --bg: #ffffff;
-    --fg: #151c3d;
+    --bg: 247 245 241;
+    --surface: 255 255 255;
+    --raised: 240 236 229;
+    --ink: 22 24 29;
+    --muted: 93 98 112;
+    --line: 229 224 215;
+    --accent: 180 83 42;
+    --accent-ink: 255 255 255;
+    --accent-soft: 246 230 219;
+    --good: 22 163 74;
+    --shadow: 60 40 20;
+  }
+
+  .dark {
+    --bg: 14 15 18;
+    --surface: 22 24 29;
+    --raised: 30 33 40;
+    --ink: 241 238 232;
+    --muted: 160 164 173;
+    --line: 41 44 52;
+    --accent: 230 128 84;
+    --accent-ink: 20 14 10;
+    --accent-soft: 52 33 24;
+    --good: 74 222 128;
+    --shadow: 0 0 0;
   }
 
   html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
   }
 
   body {
-    @apply bg-white text-brand-900 font-sans antialiased;
-    @apply dark:bg-brand-950 dark:text-sky-100;
+    @apply bg-bg font-sans text-ink;
+    font-size: 16px;
+    line-height: 1.6;
   }
 
-  /* Respect users who prefer reduced motion. */
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  :focus-visible {
+    @apply rounded-md outline-none ring-2 ring-accent ring-offset-2 ring-offset-bg;
+  }
+
+  ::selection {
+    @apply bg-accent text-accent-ink;
+  }
+
   @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
     *,
     *::before,
     *::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
-      scroll-behavior: auto !important;
     }
-  }
-
-  /* Consistent, brand-aligned focus ring for keyboard users. */
-  :focus-visible {
-    @apply outline-none ring-2 ring-brand-500 ring-offset-2 ring-offset-white dark:ring-offset-brand-950;
-  }
-
-  /* Offset anchored sections so the sticky navbar doesn't cover headings. */
-  section[id] {
-    scroll-margin-top: 5rem;
-  }
-
-  ::selection {
-    @apply bg-brand-700 text-white;
   }
 }
 
 @layer components {
-  .container-px {
-    @apply mx-auto w-full max-w-[1200px] px-5 sm:px-6 lg:px-8;
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-accent;
   }
-
-  .glass-card {
-    @apply rounded-2xl border border-brand-100/80 bg-white shadow-soft dark:border-white/10 dark:bg-brand-900/60;
+  .eyebrow::before {
+    content: "";
+    @apply h-px w-6 bg-accent;
   }
-
-  /* Subtle animated gradient text for accent headlines. */
-  .text-gradient {
-    @apply bg-gradient-to-r from-brand-700 via-brand-500 to-brand-700 bg-clip-text text-transparent dark:from-sky-200 dark:via-sky-300 dark:to-sky-200;
+  .h-section {
+    @apply mt-3 text-balance text-3xl font-bold tracking-tight sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1];
   }
-}
-
-@layer utilities {
-  .no-scrollbar::-webkit-scrollbar {
-    display: none;
+  .tag {
+    @apply inline-flex items-center rounded-full border border-line bg-surface px-2.5 py-0.5 text-xs font-medium text-muted;
   }
-  .no-scrollbar {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
+  .card {
+    @apply rounded-2xl border border-line bg-surface shadow-card;
   }
-}
-
-/* Custom scrollbar for a polished desktop feel. */
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: rgb(31 44 103 / 0.25);
-  border-radius: 9999px;
-  border: 2px solid transparent;
-  background-clip: padding-box;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: rgb(31 44 103 / 0.45);
-  background-clip: padding-box;
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition duration-200;
+  }
+  .btn-primary {
+    @apply btn bg-ink text-bg hover:-translate-y-0.5 hover:bg-accent hover:text-accent-ink;
+  }
+  .btn-ghost {
+    @apply btn border border-line bg-surface text-ink hover:-translate-y-0.5 hover:border-ink/40;
+  }
 }

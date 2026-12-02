@@ -20,7 +20,7 @@ export default defineConfig({
       output: {
         // Manual chunking keeps the initial bundle lean and cacheable.
         manualChunks: {
-          react: ["react", "react-dom", "react-router-dom"],
+          react: ["react", "react-dom"],
           motion: ["framer-motion"],
           icons: ["lucide-react"],
         },
